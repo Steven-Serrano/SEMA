@@ -1,0 +1,50 @@
+﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Landing from "./pages/Landing.jsx";
+import Dashboard from "./Dashboard.jsx";
+import AccessPages from "./pages/AccessPages.jsx";
+import RoleDashboards from "./pages/RoleDashboards.jsx";
+import AdminLogin from "./pages/AdminLogin.jsx";
+import Seguimiento from "./pages/Seguimiento.jsx";
+import Citas from "./pages/Citas.jsx";
+import Perfil from "./pages/Perfil.jsx";
+import Diario from "./pages/Diario.jsx";
+import Comunidad from "./pages/Comunidad.jsx";
+import Psicologos from "./pages/Psicologos.jsx";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard-psicologo" element={<RoleDashboards role="psychologist" />} />
+        <Route path="/pacientes" element={<RoleDashboards role="psychologist" />} />
+        <Route path="/citas-psicologo" element={<RoleDashboards role="psychologist" />} />
+        <Route path="/chat" element={<RoleDashboards role="psychologist" />} />
+        <Route path="/dashboard-admin" element={<RoleDashboards role="admin" />} />
+        <Route path="/gestion-psicologos" element={<RoleDashboards role="admin" />} />
+        <Route path="/gestion-aprendices" element={<RoleDashboards role="admin" />} />
+        <Route path="/gestion-administradores" element={<RoleDashboards role="admin" />} />
+        <Route path="/login" element={<AccessPages />} />
+        <Route path="/registro" element={<AccessPages />} />
+        <Route path="/seguimiento" element={<Seguimiento />} />
+        <Route path="/citas" element={<Citas />} />
+        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/diario" element={<Diario />} />
+        <Route path="/comunidad" element={<Comunidad />} />
+        <Route path="/psicologos" element={<Psicologos />} />
+        <Route path="/recuperar" element={<AccessPages />} />
+        <Route path="/login-admin" element={<AdminLogin />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+
+
+
+
