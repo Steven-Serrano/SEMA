@@ -1049,7 +1049,7 @@
           }
         },
         {
-          "name": "Registrar Sueño",
+          "name": "Registrar Sueno",
           "request": {
             "method": "POST",
             "header": [
@@ -1067,14 +1067,14 @@
               "raw": "{\n  \"horas\": 8,\n  \"calidad\": \"Excelente\",\n  \"motivo\": \"\"\n}"
             },
             "url": {
-              "raw": "{{base_url}}/habitos/sueno",
+              "raw": "{{base_url}}/habitos/Sueno",
               "host": ["{{base_url}}"],
-              "path": ["habitos", "sueno"]
+              "path": ["habitos", "Sueno"]
             }
           }
         },
         {
-          "name": "Obtener Historial de Sueño",
+          "name": "Obtener Historial de Sueno",
           "request": {
             "method": "GET",
             "header": [
@@ -1084,9 +1084,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/habitos/sueno",
+              "raw": "{{base_url}}/habitos/Sueno",
               "host": ["{{base_url}}"],
-              "path": ["habitos", "sueno"]
+              "path": ["habitos", "Sueno"]
             }
           }
         },

@@ -33,8 +33,8 @@ router.post('/diario', verificarToken, async (req, res) => {
   }
 });
 
-// 3. POST /api/habitos/sueno
-router.post('/sueno', verificarToken, async (req, res) => {
+// 3. POST /api/habitos/Sueno
+router.post('/Sueno', verificarToken, async (req, res) => {
   try {
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0); 
@@ -43,24 +43,24 @@ router.post('/sueno', verificarToken, async (req, res) => {
 
     const registroExistente = await Habito.findOne({
       usuarioId: req.usuario.id,
-      tipo: 'sueno',
+      tipo: 'Sueno',
       fecha: { $gte: hoy, $lt: manana }
     });
 
     if (registroExistente) {
-      return res.status(400).json({ error: 'Ya registraste tus horas de sueño hoy. Vuelve mañana.' });
+      return res.status(400).json({ error: 'Ya registraste tus horas de Sueno hoy. Vuelve mañana.' });
     }
 
     await Habito.create({
       usuarioId: req.usuario.id,
-      tipo: 'sueno',
+      tipo: 'Sueno',
       horas: req.body.horas,
       calidad: req.body.calidad,
       motivo: req.body.motivo || '',
       fecha: new Date()
     });
     
-    res.status(201).json({ mensaje: 'Registro de sueño guardado' });
+    res.status(201).json({ mensaje: 'Registro de Sueno guardado' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -94,15 +94,15 @@ router.get('/estadisticas-semanales', verificarToken, async (req, res) => {
     res.json({
       meditacion: contarDiasUnicos('meditacion'),
       diario: contarDiasUnicos('diario'),
-      sueno: contarDiasUnicos('sueno')
+      Sueno: contarDiasUnicos('Sueno')
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// GET /api/habitos/sueno
-router.get('/sueno', verificarToken, async (req, res) => {
+// GET /api/habitos/Sueno
+router.get('/Sueno', verificarToken, async (req, res) => {
   try {
     let targetUserId = req.usuario.id;
     const rol = req.usuario.rol || req.usuario.tipo;
@@ -112,7 +112,7 @@ router.get('/sueno', verificarToken, async (req, res) => {
 
     const registros = await Habito.find({ 
       usuarioId: targetUserId, 
-      tipo: 'sueno' 
+      tipo: 'Sueno' 
     }).sort({ fecha: -1 }); 
     
     res.json(registros);
@@ -198,7 +198,7 @@ router.get('/resumen-mensual', verificarToken, async (req, res) => {
     const conteo = {
       meditacion: registros.filter(r => r.tipo === 'meditacion').length,
       diario: registros.filter(r => r.tipo === 'diario').length,
-      sueno: registros.filter(r => r.tipo === 'sueno').length
+      Sueno: registros.filter(r => r.tipo === 'Sueno').length
     };
 
     res.json(conteo);

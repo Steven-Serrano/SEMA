@@ -8,7 +8,7 @@ const HabitoSchema = new mongoose.Schema({
   },
   tipo: {
     type: String,
-    enum: ['meditacion', 'diario', 'sueno'],
+    enum: ['meditacion', 'diario', 'Sueno'],
     required: true
   },
   contenido: {
@@ -17,11 +17,11 @@ const HabitoSchema = new mongoose.Schema({
   },
   horas: {
     type: Number,
-    default: 0 // Solo se usa para el sueño
+    default: 0 // Solo se usa para el Sueno
   },
   calidad: {
     type: String,
-    default: '' // Solo se usa para el sueño
+    default: '' // Solo se usa para el Sueno
   },
     motivo: {
     type: String,

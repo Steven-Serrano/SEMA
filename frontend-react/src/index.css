@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body { @apply bg-calm-bg text-slate-800 dark:bg-calm-dark dark:text-slate-100 transition-colors duration-300; }
+}
+@layer components {
+  .aurora-bg {
+    background: linear-gradient(-45deg, #818CF8, #C084FC, #34D399, #818CF8);
+    background-size: 400% 400%;
+    animation: aurora 15s ease infinite;
+  }
+  .bento-card {
+    @apply bg-calm-surface dark:bg-calm-surfaceDark rounded-bento shadow-aurora border border-slate-200 dark:border-slate-700 backdrop-blur-xl transition-all duration-300 hover:shadow-glow hover:-translate-y-1;
+  }
+}

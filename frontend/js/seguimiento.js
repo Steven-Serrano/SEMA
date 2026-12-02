@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('subtitulo-seguimiento').textContent = "Revisa el progreso emocional de tu estudiante.";
         document.getElementById('btn-volver').href = "pacientes.html";
         document.getElementById('btn-volver').innerHTML = '<i class="fi fi-bs-arrow-left"></i> Volver a Pacientes';
-        document.getElementById('seccion-calendario').textContent = "Calendario de Sueño del Paciente";
+        document.getElementById('seccion-calendario').textContent = "Calendario de Sueno del Paciente";
     }
 
     const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
@@ -32,15 +32,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function cargarTodo() {
         try {
             // 🔑 Agregamos el queryStr a las peticiones si es psicólogo
-            const [stats, estados, suenos] = await Promise.all([
+            const [stats, estados, Suenos] = await Promise.all([
                 fetchAuth('/habitos/resumen-mensual' + queryStr).catch(() => null),
                 fetchAuth('/estados-emocionales' + queryStr).catch(() => []),
-                fetchAuth('/habitos/sueno' + queryStr).catch(() => [])
+                fetchAuth('/habitos/Sueno' + queryStr).catch(() => [])
             ]);
 
             renderResumenMensual(stats);
             renderEmociones(estados);
-            renderCalendarioSueno(suenos);
+            renderCalendarioSueno(Suenos);
             generarResumenGeneral(stats, estados);
 
         } catch (error) {
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (e.estado === 'Triste' || e.estado === 'Ansioso') negativas++;
         });
 
-        const totalHabitos = (stats?.meditacion || 0) + (stats?.diario || 0) + (stats?.sueno || 0);
+        const totalHabitos = (stats?.meditacion || 0) + (stats?.diario || 0) + (stats?.Sueno || 0);
 
         if (totalHabitos === 0 && estados.length === 0) {
             icono.textContent = '🌱';
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (stats) {
             document.getElementById('total-meditacion').textContent = stats.meditacion || 0;
             document.getElementById('total-diario').textContent = stats.diario || 0;
-            document.getElementById('total-sueno').textContent = stats.sueno || 0;
+            document.getElementById('total-Sueno').textContent = stats.Sueno || 0;
         }
     }
 
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 5. RENDERIZAR CALENDARIO
     function renderCalendarioSueno(registros) {
-        const wrapper = document.getElementById('calendario-sueno');
+        const wrapper = document.getElementById('calendario-Sueno');
         const diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate();
         
         let primerDia = new Date(anioActual, mesActual, 1).getDay();
@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             let claseExtra = '';
 
             if (registroDia) {
-                claseExtra = `tiene-sueno calidad-${registroDia.calidad.toLowerCase()}`;
+                claseExtra = `tiene-Sueno calidad-${registroDia.calidad.toLowerCase()}`;
                 contenidoDia += `
                     <div class="calendario-info">
                         <span class="calendario-horas">${registroDia.horas}h</span>

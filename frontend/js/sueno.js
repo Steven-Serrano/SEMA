@@ -104,7 +104,7 @@
         this.innerHTML = '<span class="spinner"></span> Guardando...';
 
         try {
-            await fetchAuth('/habitos/sueno', {
+            await fetchAuth('/habitos/Sueno', {
                 method: 'POST',
                 body: JSON.stringify({ 
                     horas: horas, 
@@ -126,10 +126,10 @@
     // 4. Historial
     async function cargarHistorial() {
         try {
-            const registros = await fetchAuth('/habitos/sueno');
+            const registros = await fetchAuth('/habitos/Sueno');
             
             if (!registros || registros.length === 0) {
-                contenedorHistorial.innerHTML = '<p class="text-suave text-center">Aún no tienes registros de sueño.</p>';
+                contenedorHistorial.innerHTML = '<p class="text-suave text-center">Aún no tienes registros de Sueno.</p>';
                 aplicarCalidadAutomatica(parseInt(slider.value));
                 return;
             }
@@ -156,7 +156,7 @@
                     <div class="historial-item">
                         <div class="historial-icono">${emoji}</div>
                         <div class="flex-1">
-                            <h4>${reg.horas} horas de sueño</h4>
+                            <h4>${reg.horas} horas de Sueno</h4>
                             <small class="text-suave" style="text-transform: capitalize;">${fecha}</small>
                             ${reg.motivo ? `<p style="font-size: 0.85rem; color: var(--rojo); margin-top: 0.4rem; background: rgba(239, 68, 68, 0.05); padding: 0.4rem; border-radius: 4px;"><strong>Nota:</strong> "${reg.motivo}"</p>` : ''}
                         </div>
@@ -182,7 +182,7 @@
         btnGuardar.innerHTML = '<i class="fi fi-bs-check"></i> Ya registrado hoy';
         btnGuardar.classList.replace('btn-primario', 'btn-secundario');
         
-        calidadAutoText.innerHTML = '✅ Ya registraste tu sueño hoy';
+        calidadAutoText.innerHTML = '✅ Ya registraste tu Sueno hoy';
         calidadAutoText.style.color = 'var(--texto-suave)';
     }
 
